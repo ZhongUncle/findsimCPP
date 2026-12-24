@@ -4,6 +4,24 @@
 
 `findsim` 是 macOS 上的相似图片查重工具。它能跨格式比对同一目录里的 JPEG、PNG、WebP 和 Sony ARW，文件名可以不同。扫描在本机完成，可离线使用。
 
+## 让 AI Agent 安装
+
+把下面的指令复制给能在 Mac 本机执行终端命令的编程助手。安装位置为 `~/.local/bin`，验证时只使用测试程序生成的图片。
+
+```text
+请在这台 Mac 上安装 findsimCPP。先检查 Git、Xcode Command Line Tools、
+Homebrew 和 Python 3。缺少前置工具时，先告诉我需要安装什么。
+使用已有的 https://github.com/ZhongUncle/findsimCPP.git 仓库副本，
+或克隆到我的主目录下的新目录。进入仓库根目录，先检查构建和安装脚本。
+如果缺少 libwebp，执行 brew install webp。然后运行 make test。
+测试全部通过后，依次执行：
+  make install-status BINDIR="$HOME/.local/bin"
+  make install BINDIR="$HOME/.local/bin"
+  "$HOME/.local/bin/findsim" --version
+遇到错误就停止。告诉我安装的版本和运行方式。
+不要使用 sudo，不要修改 shell 配置，也不要扫描我的照片。
+```
+
 ## 先预览，不改动文件
 
 安装 Xcode Command Line Tools 和 Homebrew 后，在仓库根目录执行以下命令。把示例路径换成自己的图片目录。
@@ -25,24 +43,6 @@ make
 ```
 
 **确认后永久删除，不经过废纸篓。** 请先备份原图，逐组检查后再去掉 `--dry-run`。终端只列出文件名，建议另行打开图片核对。
-
-## 让 AI Agent 安装
-
-把下面的指令复制给能在 Mac 本机执行终端命令的编程助手。安装位置为 `~/.local/bin`，验证时只使用测试程序生成的图片。
-
-```text
-请在这台 Mac 上安装 findsimCPP。先检查 Git、Xcode Command Line Tools、
-Homebrew 和 Python 3。缺少前置工具时，先告诉我需要安装什么。
-使用已有的 https://github.com/ZhongUncle/findsimCPP.git 仓库副本，
-或克隆到我的主目录下的新目录。进入仓库根目录，先检查构建和安装脚本。
-如果缺少 libwebp，执行 brew install webp。然后运行 make test。
-测试全部通过后，依次执行：
-  make install-status BINDIR="$HOME/.local/bin"
-  make install BINDIR="$HOME/.local/bin"
-  "$HOME/.local/bin/findsim" --version
-遇到错误就停止。告诉我安装的版本和运行方式。
-不要使用 sudo，不要修改 shell 配置，也不要扫描我的照片。
-```
 
 ## 通过已有的 MCP 工具调用
 
