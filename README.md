@@ -67,6 +67,12 @@ make clean                          # remove the local build
 
 Use the same `BINDIR` for status checks and installation. The installer uses macOS extended attributes to verify the installed version. It skips equal or newer versions and refuses unknown files. Install on the same volume as the checkout. For development, run `./findsim` directly.
 
+## Roadmap and contributions
+
+**1.1.0 supports macOS only.** [See the cross-platform TODO list](ROADMAP.md) for proposed Linux and Windows milestones, RAW support and performance work.
+
+You can help before either port is ready. Start with **P1** to test similarity thresholds on macOS, or review the build instructions on a fresh checkout. Mention the task ID, platform and what you plan to test in your comment. English and Chinese are both welcome.
+
 ## License
 
 [MIT](LICENSE) © 2026 ZhongUncle. The bundled [stb_image.h](stb_image.h) includes its own MIT and public domain terms. libwebp is installed separately and retains its own license.
