@@ -45,3 +45,9 @@ FNV-1a uses offset basis 14695981039346656037 and prime 1099511628211. It detect
 - `release.py` implements `make install-status`, `make install` and `make bump`. The installer verifies the `local.src.release` extended attribute containing the tool name, version and SHA-256 digest. One known untagged 1.0.0 build is recognized by digest. The installer stages the new executable in `tmp/`, rechecks the installed version and uses a same-volume replacement.
 - `BINDIR` overrides the default `~/Desktop/bin`. Setting a custom `INSTALL_DIR` other than `/Applications` selects its `bin/` subdirectory when `BINDIR` is unset.
 - `make bump` updates the patch component of `VERSION`. Use `PART=minor` or `PART=major` for larger changes. Bumping neither installs nor publishes the program.
+
+## macOS release archives
+
+Run `python3 -B .github/scripts/package_macos.py` on a Mac with the build prerequisites. This produces a native archive in `dist/`. The script builds in `tmp/` with the Homebrew `libwebpdecoder.a` archive, checks architecture and system library paths, signs ad hoc, includes the license notices, and runs the CLI tests against the extracted executable. Normal Makefile builds still use dynamic libwebp.
+
+The [workflow](.github/workflows/build.yml) runs on Apple Silicon and Intel for main, pull requests and version tags. Each job uploads its tested ZIP as a temporary artifact. To publish from a verified public checkout, push a tag matching `v$(cat VERSION)`. Only matching tags that pass both jobs reach the release job. It checks both ZIPs, writes `SHA256SUMS.txt` and publishes all three files to GitHub Releases. No Developer ID certificate or Apple notarization is included.

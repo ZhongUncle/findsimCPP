@@ -7,7 +7,8 @@ ifneq ($(strip $(WEBP_PREFIX)),)
 CPPFLAGS += -I"$(WEBP_PREFIX)/include"
 LDFLAGS  += -L"$(WEBP_PREFIX)/lib"
 endif
-LDLIBS   := -framework Accelerate -framework CoreFoundation -framework CoreGraphics -framework ImageIO -lwebp
+WEBP_LIB ?= -lwebp
+LDLIBS   := -framework Accelerate -framework CoreFoundation -framework CoreGraphics -framework ImageIO "$(WEBP_LIB)"
 export TMPDIR := $(CURDIR)/tmp
 
 findsim: main.cpp stb_image.h VERSION Makefile

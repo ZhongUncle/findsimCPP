@@ -1,5 +1,10 @@
 # findsimCPP
 
+[![macOS CI](https://github.com/ZhongUncle/findsimCPP/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/ZhongUncle/findsimCPP/actions/workflows/build.yml)
+[![Release](https://img.shields.io/github/v/release/ZhongUncle/findsimCPP)](https://github.com/ZhongUncle/findsimCPP/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Downloads](https://img.shields.io/github/downloads/ZhongUncle/findsimCPP/total)](https://github.com/ZhongUncle/findsimCPP/releases)
+
 [English](README.md) · [实现和缓存格式](ARCHITECTURE.md) · [MIT](LICENSE) · [AI Agent 安装](#让-ai-agent-安装) · [MCP](#通过已有的-mcp-工具调用)
 
 `findsim` 是 macOS 上的相似图片查重工具。它能跨格式比对同一目录里的 JPEG、PNG、WebP 和 Sony ARW，文件名可以不同。扫描在本机完成，可离线使用。
@@ -21,6 +26,23 @@ Homebrew 和 Python 3。缺少前置工具时，先告诉我需要安装什么�
 遇到错误就停止。告诉我安装的版本和运行方式。
 不要使用 sudo，不要修改 shell 配置，也不要扫描我的照片。
 ```
+
+## 下载预编译版本
+
+在 [Releases](https://github.com/ZhongUncle/findsimCPP/releases) 中按 Mac 芯片选择 ZIP。两个版本都内置 WebP 解码器，运行时无需安装 Homebrew。
+
+| Mac 芯片 | ZIP 文件名后缀 |
+| --- | --- |
+| Apple Silicon（M 系列） | `-macos-arm64.zip` |
+| Intel | `-macos-x86_64.zip` |
+
+同时下载同一版本的 `SHA256SUMS.txt`。在下载目录中执行以下命令，把示例文件名替换成实际下载的文件名。核对输出与清单对应行一致后再解压。
+
+```sh
+shasum -a 256 findsim-1.1.0-macos-arm64.zip
+```
+
+解压到新目录后，在该目录运行 `./findsim --version`，再用 `./findsim -i "$HOME/Pictures" --lang zh --dry-run` 预览。程序采用临时签名，未经 Apple 公证。如果 macOS 阻止运行，可以按下方步骤从源码构建。
 
 ## 先预览，不改动文件
 
@@ -91,7 +113,7 @@ findsim 1.1.0 是命令行程序，**没有内置 MCP（模型上下文协议）
 
 ## 构建、测试和安装
 
-Makefile 通过 `brew --prefix webp` 定位 libwebp，也可用 `make WEBP_PREFIX=/path/to/webp` 指定。运行时仍需 libwebp。可选测试和安装使用 Python 3 标准库。
+Makefile 通过 `brew --prefix webp` 定位 libwebp，也可用 `make WEBP_PREFIX=/path/to/webp` 指定。普通源码构建产物运行时仍需 libwebp。可选测试和安装使用 Python 3 标准库。
 
 ```sh
 make test
@@ -111,4 +133,4 @@ make clean                          # 移除本地构建产物
 
 ## 许可
 
-[MIT](LICENSE) © 2026 ZhongUncle。随源码提供的 [stb_image.h](stb_image.h) 自带 MIT 和公有领域条款。libwebp 单独安装，沿用其自身许可证。
+[MIT](LICENSE) © 2026 ZhongUncle。随源码提供的 [stb_image.h](stb_image.h) 自带 MIT 和公有领域条款。发布包包含 libwebp 解码代码及其许可证。

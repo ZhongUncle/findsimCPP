@@ -57,3 +57,5 @@ cmake_install.cmake
 *.log
 core
 core.*
+
+/dist/

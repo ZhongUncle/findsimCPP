@@ -1,5 +1,10 @@
 # findsimCPP
 
+[![macOS CI](https://github.com/ZhongUncle/findsimCPP/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/ZhongUncle/findsimCPP/actions/workflows/build.yml)
+[![Release](https://img.shields.io/github/v/release/ZhongUncle/findsimCPP)](https://github.com/ZhongUncle/findsimCPP/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Downloads](https://img.shields.io/github/downloads/ZhongUncle/findsimCPP/total)](https://github.com/ZhongUncle/findsimCPP/releases)
+
 [简体中文](README.zh-CN.md) · [How it works](ARCHITECTURE.md) · [MIT](LICENSE) · [AI agent install](#install-with-an-ai-agent) · [MCP](#use-an-existing-mcp-tool)
 
 `findsim` finds visually similar images in one folder on macOS. It compares JPEG, PNG, WebP and Sony ARW files across formats, even when their names differ. Scanning runs locally and works offline.
@@ -22,6 +27,23 @@ Only if the tests pass, run these commands in order:
 Stop on errors. Report the version and how to run the installed binary.
 Do not use sudo, change my shell configuration or scan my photos.
 ```
+
+## Download a prebuilt binary
+
+Choose a ZIP from [Releases](https://github.com/ZhongUncle/findsimCPP/releases) for your Mac. Both packages include the WebP decoder. No Homebrew installation is needed to run them.
+
+| Mac | ZIP suffix |
+| --- | --- |
+| Apple Silicon (M series) | `-macos-arm64.zip` |
+| Intel | `-macos-x86_64.zip` |
+
+Download `SHA256SUMS.txt` from the same release. Run the following in the download folder, replacing the example filename with yours. Compare the hash with the matching line before extracting.
+
+```sh
+shasum -a 256 findsim-1.1.0-macos-arm64.zip
+```
+
+Extract the ZIP into a new folder. From there, run `./findsim --version`, then `./findsim -i "$HOME/Pictures" --dry-run`. The binaries use ad hoc signatures and have no Apple notarization. If macOS blocks the download, you can build from source below.
 
 ## Try it without changing any files
 
@@ -93,7 +115,7 @@ Use trusted local folders. Feature extraction runs in parallel and unchanged fil
 
 ## Build, test and install
 
-The Makefile locates libwebp with `brew --prefix webp`. Override it with `make WEBP_PREFIX=/path/to/webp` if needed. The executable requires libwebp at runtime. Optional tests and installation use Python 3 with the standard library.
+The Makefile locates libwebp with `brew --prefix webp`. Override it with `make WEBP_PREFIX=/path/to/webp` if needed. A normal source build requires libwebp at runtime. Optional tests and installation use Python 3 with the standard library.
 
 ```sh
 make test
@@ -113,4 +135,4 @@ You can help before either port is ready. Start with **P1** to test similarity t
 
 ## License
 
-[MIT](LICENSE) © 2026 ZhongUncle. The bundled [stb_image.h](stb_image.h) includes its own MIT and public domain terms. libwebp is installed separately and retains its own license.
+[MIT](LICENSE) © 2026 ZhongUncle. The bundled [stb_image.h](stb_image.h) includes its own MIT and public domain terms. Release ZIPs include libwebp decoder code and its license.
