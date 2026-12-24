@@ -2,13 +2,13 @@
 
 **Current release: 1.1.0 for macOS.** Linux and Windows support is planned. The milestones below are proposals, not release dates. English and Chinese comments are welcome.
 
-**想参与？** 在下方留言写明任务编号、系统和计划做的部分即可。也欢迎只做测试、补文档或反馈复现步骤。当前 1.1.0 仅支持 macOS，以下是拟定路线。
+**想参与？** 在 Issue #1 留言写明任务编号、系统和计划做的部分即可。也欢迎只做测试、补文档或反馈复现步骤。当前 1.1.0 仅支持 macOS，以下是拟定路线。
 
 ## How to contribute / 参与方式
 
-[Find the roadmap discussion on GitHub](https://github.com/ZhongUncle/findsimCPP/issues?q=is%3Aissue+in%3Atitle+Roadmap) or [open an issue](https://github.com/ZhongUncle/findsimCPP/issues/new) with the task ID if no thread exists. 请先查找对应讨论，尚无讨论时可按任务编号新建 Issue。
+[Join the discussion and claim a task in Issue #1](https://github.com/ZhongUncle/findsimCPP/issues/1) · [在 Issue #1 留言认领任务](https://github.com/ZhongUncle/findsimCPP/issues/1)
 
-Check the latest comments for work in progress, then leave a comment like **“I can take P1 on macOS with Clang. I’ll add boundary tests.”** Link your PR here with the task ID and test results. Keep one PR focused on one task. If you stop working on it, please leave a short handoff.
+Check the latest comments for work in progress, then leave a comment like **“I can take P1 on macOS with Clang. I’ll add boundary tests.”** Link your PR in Issue #1 with the task ID and test results. Keep one PR focused on one task. If you stop working on it, please leave a short handoff.
 
 **Good first task: P1.** Use generated fixtures under `tmp/`. Please keep photos, filenames, personal paths and `.vectors.db` out of reports. Run cleanup tests on disposable copies only.
 
