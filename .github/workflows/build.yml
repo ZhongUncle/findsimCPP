@@ -1,0 +1,23 @@
+name: macOS
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install libwebp
+        run: brew list --versions webp || brew install webp
+      - name: Build and test
+        run: make test
+      - name: Verify installation
+        run: |
+          export BINDIR="$PWD/tmp/install bin"
+          make install
+          cmp findsim "$BINDIR/findsim"
+          "$BINDIR/findsim" --version
+          make install-status

@@ -1,0 +1,59 @@
+# ---- macOS ----
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# ---- Build outputs ----
+findsim
+*.o
+*.obj
+*.a
+*.dylib
+*.so
+*.exe
+*.out
+*.app
+
+# ---- Debug files ----
+*.dSYM/
+*.su
+*.idb
+*.pdb
+
+# ---- Local image caches ----
+# Contains filenames and image descriptors
+.vectors.db
+**/.vectors.db
+.vectors.db.*
+
+# ---- Local samples and scratch space ----
+# Keep personal images and working copies out of Git
+test/
+tmp/
+temp/
+/public/
+.claude/
+__pycache__/
+
+# ---- Editors and IDEs ----
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.clangd/
+compile_commands.json
+
+# ---- Build directories ----
+build/
+cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+cmake_install.cmake
+
+# ---- Logs and crash reports ----
+*.log
+core
+core.*
