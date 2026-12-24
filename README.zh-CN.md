@@ -1,6 +1,6 @@
 # findsimCPP
 
-[English](README.md) · [实现和缓存格式](ARCHITECTURE.md) · [MIT](LICENSE)
+[English](README.md) · [实现和缓存格式](ARCHITECTURE.md) · [MIT](LICENSE) · [AI Agent 安装](#让-ai-agent-安装) · [MCP](#通过已有的-mcp-工具调用)
 
 `findsim` 是 macOS 上的相似图片查重工具。它能跨格式比对同一目录里的 JPEG、PNG、WebP 和 Sony ARW，文件名可以不同。扫描在本机完成，可离线使用。
 
@@ -25,6 +25,43 @@ make
 ```
 
 **确认后永久删除，不经过废纸篓。** 请先备份原图，逐组检查后再去掉 `--dry-run`。终端只列出文件名，建议另行打开图片核对。
+
+## 让 AI Agent 安装
+
+把下面的指令复制给能在 Mac 本机执行终端命令的编程助手。安装位置为 `~/.local/bin`，验证时只使用测试程序生成的图片。
+
+```text
+请在这台 Mac 上安装 findsimCPP。先检查 Git、Xcode Command Line Tools、
+Homebrew 和 Python 3。缺少前置工具时，先告诉我需要安装什么。
+使用已有的 https://github.com/ZhongUncle/findsimCPP.git 仓库副本，
+或克隆到我的主目录下的新目录。进入仓库根目录，先检查构建和安装脚本。
+如果缺少 libwebp，执行 brew install webp。然后运行 make test。
+测试全部通过后，依次执行：
+  make install-status BINDIR="$HOME/.local/bin"
+  make install BINDIR="$HOME/.local/bin"
+  "$HOME/.local/bin/findsim" --version
+遇到错误就停止。告诉我安装的版本和运行方式。
+不要使用 sudo，不要修改 shell 配置，也不要扫描我的照片。
+```
+
+## 通过已有的 MCP 工具调用
+
+findsim 1.1.0 是命令行程序，**没有内置 MCP（模型上下文协议）服务端**。如果你的助手已经连接了能在本机执行命令的 MCP 工具，可以通过该工具运行 findsim。能直接使用本地终端的助手也可以直接执行，无需配置 MCP。
+
+如果工具接受 shell 命令，把下面的示例目录换成你允许扫描的目录：
+
+```sh
+"$HOME/.local/bin/findsim" -i "/path/to/approved folder" --lang zh --dry-run
+```
+
+如果工具分别接收可执行文件和参数，请将两处路径换成实际的绝对路径。目录名即使包含空格，也要作为一个完整参数传入。
+
+| 字段 | 示例值 |
+| --- | --- |
+| 可执行文件 | `/Users/example/.local/bin/findsim` |
+| 参数列表 | `["-i", "/path/to/approved folder", "--lang", "zh", "--dry-run"]` |
+
+请固定保留 `--dry-run`，这样不会写缓存、询问确认或删除文件。**输出中可能包含文件名。** 处理私人照片时，请确保助手、工具和日志都留在本机。如果输出可能发送到云端，请自行在终端预览。清理时请亲自核对并确认。
 
 ## 核对和清理
 

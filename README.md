@@ -1,6 +1,6 @@
 # findsimCPP
 
-[简体中文](README.zh-CN.md) · [How it works](ARCHITECTURE.md) · [MIT](LICENSE)
+[简体中文](README.zh-CN.md) · [How it works](ARCHITECTURE.md) · [MIT](LICENSE) · [AI agent install](#install-with-an-ai-agent) · [MCP](#use-an-existing-mcp-tool)
 
 `findsim` finds visually similar images in one folder on macOS. It compares JPEG, PNG, WebP and Sony ARW files across formats, even when their names differ. Scanning runs locally and works offline.
 
@@ -25,6 +25,44 @@ Similar groups: 1
 ```
 
 **Deletion is permanent and bypasses the Trash.** Back up originals and inspect every group before running without `--dry-run`. The program lists filenames only. Open the images separately to check them.
+
+## Install with an AI agent
+
+Paste this into a coding agent that can run local commands on your Mac. It installs to `~/.local/bin` and uses generated test images only.
+
+```text
+Install findsimCPP on this Mac. Check for Git, Xcode Command Line Tools,
+Homebrew and Python 3 first. If any are missing, tell me what I need.
+Use an existing checkout of https://github.com/ZhongUncle/findsimCPP.git
+or clone it into a new directory under my home folder.
+From the repository root, inspect the build and install scripts.
+If libwebp is missing, run brew install webp. Run make test.
+Only if the tests pass, run these commands in order:
+  make install-status BINDIR="$HOME/.local/bin"
+  make install BINDIR="$HOME/.local/bin"
+  "$HOME/.local/bin/findsim" --version
+Stop on errors. Report the version and how to run the installed binary.
+Do not use sudo, change my shell configuration or scan my photos.
+```
+
+## Use an existing MCP tool
+
+findsim 1.1.0 is a CLI. It does **not** implement a Model Context Protocol (MCP) server. If your agent already has a local MCP tool that runs commands, use that tool to launch findsim. An agent with direct terminal access can run the same command without MCP.
+
+For a local shell tool, replace the example directory with one you approve:
+
+```sh
+"$HOME/.local/bin/findsim" -i "/path/to/approved folder" --dry-run
+```
+
+For a tool with separate executable and argument fields, use the following values. Replace both paths with absolute paths. Keep the entire folder name in one argument.
+
+| Field | Example value |
+| --- | --- |
+| Executable | `/Users/example/.local/bin/findsim` |
+| Arguments | `["-i", "/path/to/approved folder", "--dry-run"]` |
+
+Keep `--dry-run` fixed. It skips cache writes, prompts and deletion. **Output can include filenames.** For personal photos, keep the agent, tool and logs local. If output could reach a cloud service, run the preview yourself in Terminal. Review and confirm any cleanup manually.
 
 ## Review and clean up
 
