@@ -1,8 +1,8 @@
 # Roadmap · 跨平台开发计划
 
-**Current release: 1.1.0 for macOS.** Linux and Windows support is planned. The milestones below are proposals, not release dates. English and Chinese comments are welcome.
+**Current target: macOS.** Linux and Windows support is planned. The milestones below are proposals, not release dates. English and Chinese comments are welcome.
 
-**想参与？** 在 Issue #1 留言写明任务编号、系统和计划做的部分即可。也欢迎只做测试、补文档或反馈复现步骤。当前 1.1.0 仅支持 macOS，以下是拟定路线。
+**想参与？** 在 Issue #1 留言写明任务编号、系统和计划做的部分即可。也欢迎只做测试、补文档或反馈复现步骤。当前仅支持 macOS，以下是拟定路线。
 
 ## How to contribute / 参与方式
 

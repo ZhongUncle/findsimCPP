@@ -2,12 +2,16 @@
 
 [![macOS CI](https://github.com/ZhongUncle/findsimCPP/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/ZhongUncle/findsimCPP/actions/workflows/build.yml)
 [![Release](https://img.shields.io/github/v/release/ZhongUncle/findsimCPP)](https://github.com/ZhongUncle/findsimCPP/releases/latest)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Downloads](https://img.shields.io/github/downloads/ZhongUncle/findsimCPP/total)](https://github.com/ZhongUncle/findsimCPP/releases)
 
-[简体中文](README.zh-CN.md) · [How it works](ARCHITECTURE.md) · [MIT](LICENSE) · [AI agent install](#install-with-an-ai-agent) · [MCP](#use-an-existing-mcp-tool)
+[简体中文](README.zh-CN.md) · [How it works](ARCHITECTURE.md) · [Apache-2.0](LICENSE) · [AI agent install](#install-with-an-ai-agent) · [MCP](#use-an-existing-mcp-tool)
 
 `findsim` finds visually similar images in one folder on macOS. It compares JPEG, PNG, WebP and Sony ARW files across formats, even when their names differ. Scanning runs locally and works offline.
+
+> **2,692 images · 4.03 GB · 13.42 s on Apple M5**
+>
+> **5.87× faster** than one worker (78.85 s) without a feature cache. With a populated cache, the same preview took **0.121 s**. All runs produced identical groups and keep lists. [Benchmark details](ARCHITECTURE.md#benchmark)
 
 ## Install with an AI agent
 
@@ -40,7 +44,7 @@ Choose a ZIP from [Releases](https://github.com/ZhongUncle/findsimCPP/releases) 
 Download `SHA256SUMS.txt` from the same release. Run the following in the download folder, replacing the example filename with yours. Compare the hash with the matching line before extracting.
 
 ```sh
-shasum -a 256 findsim-1.1.0-macos-arm64.zip
+shasum -a 256 findsim-1.1.1-macos-arm64.zip
 ```
 
 Extract the ZIP into a new folder. From there, run `./findsim --version`, then `./findsim -i "$HOME/Pictures" --dry-run`. The binaries use ad hoc signatures and have no Apple notarization. If macOS blocks the download, you can build from source below.
@@ -69,7 +73,7 @@ Similar groups: 1
 
 ## Use an existing MCP tool
 
-findsim 1.1.0 is a CLI. It does **not** implement a Model Context Protocol (MCP) server. If your agent already has a local MCP tool that runs commands, use that tool to launch findsim. An agent with direct terminal access can run the same command without MCP.
+findsim 1.1.1 is a CLI. It does **not** implement a Model Context Protocol (MCP) server. If your agent already has a local MCP tool that runs commands, use that tool to launch findsim. An agent with direct terminal access can run the same command without MCP.
 
 For a local shell tool, replace the example directory with one you approve:
 
@@ -129,10 +133,16 @@ Use the same `BINDIR` for status checks and installation. The installer uses mac
 
 ## Roadmap and contributions
 
-**1.1.0 supports macOS only.** [See the cross-platform TODO list](ROADMAP.md) for proposed Linux and Windows milestones, RAW support and performance work.
+**1.1.1 supports macOS only.** [See the cross-platform TODO list](ROADMAP.md) for proposed Linux and Windows milestones, RAW support and performance work.
 
 You can help before either port is ready. Start with **P1** to test similarity thresholds on macOS, or review the build instructions on a fresh checkout. [Comment on Roadmap Issue #1](https://github.com/ZhongUncle/findsimCPP/issues/1) with the task ID, platform and what you plan to test. English and Chinese are both welcome.
 
-## License
+## License and attribution
 
-[MIT](LICENSE) © 2026 ZhongUncle. The bundled [stb_image.h](stb_image.h) includes its own MIT and public domain terms. Release ZIPs include libwebp decoder code and its license.
+© 2026 ZhongUncle. Starting with v1.1.1, findsimCPP is distributed under the [Apache License 2.0](LICENSE). When redistributing derivative works, retain the applicable attribution notices from [NOTICE](NOTICE) as described in section 4. [v1.1.0](https://github.com/ZhongUncle/findsimCPP/blob/v1.1.0/LICENSE) remains available under MIT.
+
+**Suggested credit** · [findsimCPP by ZhongUncle](https://github.com/ZhongUncle/findsimCPP) · [Citation metadata](CITATION.cff)
+
+Source ID `urn:uuid:f883d68e-31cb-4a08-a477-2bc4f01b64dc` is shared by every copy. Run `findsim --version` to see it locally. It contains no user or device information and sends no network requests.
+
+[stb_image.h](stb_image.h) retains its MIT and public domain terms. Release ZIPs include the libwebp decoder and its own license.

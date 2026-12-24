@@ -2,12 +2,16 @@
 
 [![macOS CI](https://github.com/ZhongUncle/findsimCPP/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/ZhongUncle/findsimCPP/actions/workflows/build.yml)
 [![Release](https://img.shields.io/github/v/release/ZhongUncle/findsimCPP)](https://github.com/ZhongUncle/findsimCPP/releases/latest)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Downloads](https://img.shields.io/github/downloads/ZhongUncle/findsimCPP/total)](https://github.com/ZhongUncle/findsimCPP/releases)
 
-[English](README.md) · [实现和缓存格式](ARCHITECTURE.md) · [MIT](LICENSE) · [AI Agent 安装](#让-ai-agent-安装) · [MCP](#通过已有的-mcp-工具调用)
+[English](README.md) · [实现和缓存格式](ARCHITECTURE.md) · [Apache-2.0](LICENSE) · [AI Agent 安装](#让-ai-agent-安装) · [MCP](#通过已有的-mcp-工具调用)
 
 `findsim` 是 macOS 上的相似图片查重工具。它能跨格式比对同一目录里的 JPEG、PNG、WebP 和 Sony ARW，文件名可以不同。扫描在本机完成，可离线使用。
+
+> **Apple M5 实测 · 2,692 张图片 · 4.03 GB · 13.42 秒**
+>
+> 无特征缓存时，单工作线程耗时 78.85 秒，默认并行版加速 **5.87 倍**。缓存命中后，同一目录预览仅需 **0.121 秒**。各轮分组和保留清单完全一致。[查看测试方法和原始耗时](ARCHITECTURE.md#benchmark)
 
 ## 让 AI Agent 安装
 
@@ -39,7 +43,7 @@ Homebrew 和 Python 3。缺少前置工具时，先告诉我需要安装什么�
 同时下载同一版本的 `SHA256SUMS.txt`。在下载目录中执行以下命令，把示例文件名替换成实际下载的文件名。核对输出与清单对应行一致后再解压。
 
 ```sh
-shasum -a 256 findsim-1.1.0-macos-arm64.zip
+shasum -a 256 findsim-1.1.1-macos-arm64.zip
 ```
 
 解压到新目录后，在该目录运行 `./findsim --version`，再用 `./findsim -i "$HOME/Pictures" --lang zh --dry-run` 预览。程序采用临时签名，未经 Apple 公证。如果 macOS 阻止运行，可以按下方步骤从源码构建。
@@ -68,7 +72,7 @@ make
 
 ## 通过已有的 MCP 工具调用
 
-findsim 1.1.0 是命令行程序，**没有内置 MCP（模型上下文协议）服务端**。如果你的助手已经连接了能在本机执行命令的 MCP 工具，可以通过该工具运行 findsim。能直接使用本地终端的助手也可以直接执行，无需配置 MCP。
+findsim 1.1.1 是命令行程序，**没有内置 MCP（模型上下文协议）服务端**。如果你的助手已经连接了能在本机执行命令的 MCP 工具，可以通过该工具运行 findsim。能直接使用本地终端的助手也可以直接执行，无需配置 MCP。
 
 如果工具接受 shell 命令，把下面的示例目录换成你允许扫描的目录：
 
@@ -127,10 +131,16 @@ make clean                          # 移除本地构建产物
 
 ## 开发路线与参与方式
 
-**1.1.0 目前仅支持 macOS。** [跨平台 TODO 清单](ROADMAP.md) 列出了 Linux、Windows、RAW 支持和性能优化的拟定计划。
+**1.1.1 目前仅支持 macOS。** [跨平台 TODO 清单](ROADMAP.md) 列出了 Linux、Windows、RAW 支持和性能优化的拟定计划。
 
 第一次参与可以从 **P1** 开始，在 macOS 上补充相似度阈值测试，也可以从全新检出的仓库验证构建说明。在 [路线图 Issue #1](https://github.com/ZhongUncle/findsimCPP/issues/1) 留言，写明任务编号、系统和计划验证的内容即可，欢迎中文或英文交流。
 
-## 许可
+## 许可与署名
 
-[MIT](LICENSE) © 2026 ZhongUncle。随源码提供的 [stb_image.h](stb_image.h) 自带 MIT 和公有领域条款。发布包包含 libwebp 解码代码及其许可证。
+© 2026 ZhongUncle。自 v1.1.1 起，findsimCPP 采用 [Apache License 2.0](LICENSE)。再分发衍生作品时，请按许可第 4 条保留 [NOTICE](NOTICE) 中适用的归属声明。[v1.1.0](https://github.com/ZhongUncle/findsimCPP/blob/v1.1.0/LICENSE) 仍适用 MIT 许可。
+
+**推荐署名** · [findsimCPP by ZhongUncle](https://github.com/ZhongUncle/findsimCPP) · [引用信息](CITATION.cff)
+
+项目来源编号为 `urn:uuid:f883d68e-31cb-4a08-a477-2bc4f01b64dc`。所有副本使用同一个编号，可通过 `findsim --version` 在本机查看。编号不含用户或设备信息，不会发起网络请求。
+
+[stb_image.h](stb_image.h) 保留原有 MIT 和公有领域条款。发布包包含 libwebp 解码器及其许可证。

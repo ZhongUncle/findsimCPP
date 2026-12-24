@@ -48,6 +48,26 @@ FNV-1a uses offset basis 14695981039346656037 and prime 1099511628211. It detect
 
 ## macOS release archives
 
-Run `python3 -B .github/scripts/package_macos.py` on a Mac with the build prerequisites. This produces a native archive in `dist/`. The script builds in `tmp/` with the Homebrew `libwebpdecoder.a` archive, checks architecture and system library paths, signs ad hoc, includes the license notices, and runs the CLI tests against the extracted executable. Normal Makefile builds still use dynamic libwebp.
+Run `python3 -B .github/scripts/package_macos.py` on a Mac with the build prerequisites. This produces a native archive in `dist/`. The script builds in `tmp/` with the Homebrew `libwebpdecoder.a` archive, checks architecture and system library paths, signs ad hoc, includes LICENSE, NOTICE, CITATION.cff and third-party license notices, and runs the CLI tests against the extracted executable. Normal Makefile builds still use dynamic libwebp.
 
 The [workflow](.github/workflows/build.yml) runs on Apple Silicon and Intel for main, pull requests and version tags. Each job uploads its tested ZIP as a temporary artifact. To publish from a verified public checkout, push a tag matching `v$(cat VERSION)`. Only matching tags that pass both jobs reach the release job. It checks both ZIPs, writes `SHA256SUMS.txt` and publishes all three files to GitHub Releases. No Developer ID certificate or Apple notarization is included.
+
+## Attribution
+
+The first line of `--version` is the program name and version. Later lines identify ZhongUncle, the source repository, the project-wide source ID and Apache-2.0. All copies share this ID. No machine or user data is encoded or transmitted. The source ID in `NOTICE` and `CITATION.cff` remains stable across releases.
+
+## Benchmark
+
+A local measurement of the v1.1.0 CLI on an Apple M5 (10 CPU cores, 16 GB RAM). The v1.1.1 changes affect attribution and packaging, leaving the scan algorithm unchanged. These numbers describe one collection and machine.
+
+- **Inputs** — 2,692 files (2,655 JPEG, 32 WebP, 5 PNG), 4,033,057,586 bytes. All decoded successfully. Each preview evaluated 3,622,086 pairs. No photos, paths or filenames are included here.
+- **Builds** — Both used the same Makefile, Clang C++17, `-O3` and dynamic libwebp. A temporary source copy replaced both calls to `std::thread::hardware_concurrency()` with `1u` for the one-worker baseline. The default build used up to ten workers for extraction and ten for comparison, in separate phases.
+- **Method** — Measure wall time from process launch to exit with output captured. Run `findsim -i DIR --dry-run` on a copy without `.vectors.db`, in order parallel, single, single, parallel, parallel, single. The OS file cache was not flushed. Populate the feature cache once with cleanup declined, then repeat the default preview three times. Verify group membership and keep lists across all runs, ignoring group numbering.
+
+| Preview mode | Run 1 (s) | Run 2 (s) | Run 3 (s) | Median (s) |
+| --- | ---: | ---: | ---: | ---: |
+| One worker, no feature cache | 78.8464 | 77.2607 | 101.0493 | 78.8464 |
+| Default, no feature cache | 13.1866 | 13.4242 | 13.9614 | 13.4242 |
+| Default, cached features | 0.1208 | 0.1222 | 0.1210 | 0.1210 |
+
+The **5.87×** speedup compares uncached medians. The parallel median corresponds to about **201 images/s**. The separate cache-populating scan took 28.81 s including writes. Preview timings exclude cache writes, deletion and interactive review.

@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite findsimCPP by ZhongUncle and link to the original repository."
+title: findsimCPP
+type: software
+authors:
+  - name: ZhongUncle
+repository-code: "https://github.com/ZhongUncle/findsimCPP"
+license: Apache-2.0
+identifiers:
+  - type: other
+    value: "urn:uuid:f883d68e-31cb-4a08-a477-2bc4f01b64dc"
+    description: "Project source identifier"

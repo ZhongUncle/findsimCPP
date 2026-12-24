@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 ZhongUncle
+// SPDX-License-Identifier: Apache-2.0
 #include <Accelerate/Accelerate.h>
 #include <CoreFoundation/CoreFoundation.h>
 #include <CoreGraphics/CoreGraphics.h>
@@ -475,7 +477,10 @@ int main(int argc, char *argv[]) {
         return 0;
     }
     if (version) {
-        std::cout << "findsim " << FINDSIM_VERSION << "\n";
+        std::cout << "findsim " << FINDSIM_VERSION << "\n"
+                  << "findsimCPP by ZhongUncle | https://github.com/ZhongUncle/findsimCPP\n"
+                  << "Source ID: urn:uuid:f883d68e-31cb-4a08-a477-2bc4f01b64dc\n"
+                  << "License: Apache-2.0\n";
         return 0;
     }
     if (dry_run)

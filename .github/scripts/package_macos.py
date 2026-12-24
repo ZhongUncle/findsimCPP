@@ -39,16 +39,18 @@ def package(work):
     start = stb.index("ALTERNATIVE A - MIT License")
     end = stb.index("ALTERNATIVE B", start)
     (work / "LICENSE-stb.txt").write_text(stb[start:end])
-    shutil.copyfile(ROOT / "LICENSE", work / "LICENSE")
+    for name in ("LICENSE", "NOTICE", "CITATION.cff"):
+        shutil.copyfile(ROOT / name, work / name)
     archive = work / f"findsim-{VERSION}-macos-{ARCH}.zip"
-    subprocess.run(["zip", "-q", archive, "findsim", "LICENSE", "LICENSE-libwebp.txt",
+    subprocess.run(["zip", "-q", archive, "findsim", "LICENSE", "NOTICE", "CITATION.cff",
+                    "LICENSE-libwebp.txt",
                     "LICENSE-stb.txt"], cwd=work, check=True)
 
     unpacked = work / "unpacked"
     subprocess.run(["unzip", "-q", archive, "-d", unpacked], check=True)
     binary = unpacked / "findsim"
     subprocess.run(["codesign", "--verify", binary], check=True)
-    if output(binary, "--version") != f"findsim {VERSION}":
+    if output(binary, "--version").splitlines()[0] != f"findsim {VERSION}":
         raise SystemExit("Unexpected version in ZIP")
     (unpacked / "tmp").mkdir()
     (unpacked / "tests").mkdir()

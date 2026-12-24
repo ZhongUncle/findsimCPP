@@ -45,7 +45,13 @@ class FindsimTests(unittest.TestCase):
         self.assertIn("Usage", self.cli("-h"))
         self.assertIn("用法", self.cli("--help", "--lang", "zh"))
         version = (ROOT / "VERSION").read_text().strip()
-        self.assertEqual(self.cli("--version").strip(), f"findsim {version}")
+        info = self.cli("--version").splitlines()
+        self.assertEqual(info[0], f"findsim {version}")
+        self.assertIn("findsimCPP by ZhongUncle | https://github.com/ZhongUncle/findsimCPP", info)
+        source = "Source ID: urn:uuid:f883d68e-31cb-4a08-a477-2bc4f01b64dc"
+        self.assertIn(source, info)
+        self.assertIn(source, (ROOT / "NOTICE").read_text().splitlines())
+        self.assertIn("License: Apache-2.0", info)
         for args in [("-i",), ("-i", "--dry-run"), ("--lang", "xx"), ("--typo",)]:
             self.cli(*args, code=2)
         self.assertFalse(self.cache.exists())
